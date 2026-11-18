@@ -487,6 +487,8 @@ body.hc .cierre-more { color: #ffe14d; }
   .hero { padding-top: 10px; }
 }
 </style>
+<link rel="stylesheet" href="transmedia.css">
+<script src="transmedia.js" defer></script>
 </head>
 
 <body>
@@ -689,35 +691,30 @@ body.hc .cierre-more { color: #ffe14d; }
 </figure>
 <p data-tts>Porque la desigualdad no se refleja en los recursos que tiene una comuna por sobre otra, sino además en las oportunidades que pueden ofrecer a sus ciudadanos, y cuando estas diferencias alcanzan incluso a la salud y la mortalidad prematura, surge una pregunta que va más allá de estas dos comunas. ¿Hasta qué punto <strong>el lugar donde nacemos y vivimos determina nuestra calidad de vida</strong>?</p>
 
-<!-- ================= INFOGRAFÍA (Drive) ================= -->
-
-<figure class="grafico grafico-infografia" id="grafico-infografia">
-  <div class="grafico-box">
-    <iframe src="https://drive.google.com/file/d/1pvaTaEWsbO4hqi9edC9tTLbp1lNj0rZs/preview" title="Infografía del reportaje: Recoleta y Providencia" loading="lazy" allowfullscreen></iframe>
-    <button type="button" class="grafico-close" aria-label="Cerrar vista ampliada">✕</button>
-  </div>
-  <div class="grafico-actions">
-    <button type="button" class="grafico-expand" aria-expanded="false" aria-label="Ver la infografía en pantalla completa">⛶ Ver en pantalla completa</button>
-    <a class="grafico-expand" href="https://drive.google.com/file/d/1pvaTaEWsbO4hqi9edC9tTLbp1lNj0rZs/view?usp=sharing" target="_blank" rel="noopener noreferrer">Ver en Drive / descargar</a>
-  </div>
-  <figcaption>Infografía: Recoleta y Providencia en resumen. Elaboración propia.</figcaption>
-</figure>
-
-<!-- ================= ENLACES FINALES ================= -->
-
-<div class="cierre-links">
-  <p>Para visualizar más datos y comparaciones de manera sencilla, <button type="button" class="cierre-more" id="infografia-open">haz clic aquí</button>.</p>
-  <p hidden>Si quieres visualizar un reportaje audiovisual sobre el barrio Bellavista, <a id="yt-link" target="_blank" rel="noopener noreferrer">pincha aquí</a>.</p>
-  <p hidden>También puedes <button type="button" class="cierre-more" id="yt-open" disabled>verlo directamente en esta página</button>.</p>
-</div>
-
 </article>
-<div class="media-dialog" id="media-dialog" role="dialog" aria-modal="true" aria-label="Visor del reportaje" hidden>
-  <div class="media-panel">
-    <button type="button" class="media-close" id="media-close" aria-label="Cerrar ventana emergente">✕</button>
-    <iframe class="media-frame" id="media-frame" title="Recurso del reportaje" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<section class="tm-section" id="especial-transmedia" aria-labelledby="tm-heading">
+  <h2 id="tm-heading">Explora nuestra investigación transmedia</h2>
+  <p class="tm-intro">Tres experiencias periodísticas complementarias para recorrer distintas dimensiones de la desigualdad territorial.</p>
+  <div class="tm-grid">
+    <div class="tm-card">
+      <h3>Reportaje escrito</h3>
+      <p>La investigación principal reúne datos, entrevistas y gráficos interactivos sobre Recoleta y Providencia.</p>
+      <a href="#titulo">Volver al inicio del reportaje</a>
+    </div>
+    <div class="tm-card">
+      <h3>Infografía · ¿Conectados en igualdad?</h3>
+      <p>Una exploración visual de las brechas de acceso digital entre hogares de ambas comunas.</p>
+      <a href="infografia-recoleta-providencia.html">Explorar la infografía</a>
+    </div>
+    <div class="tm-card">
+      <h3>Reportaje audiovisual · Bellavista</h3>
+      <p>Una mirada territorial y visual que complementará la investigación escrita.</p>
+      <span class="tm-status" data-video-pending>En preparación</span>
+      <a href="audiovisual-bellavista.html" data-video-ready hidden>Explorar el audiovisual</a>
+      <a data-video-youtube data-video-ready target="_blank" rel="noopener noreferrer" hidden>Ver en YouTube</a>
+    </div>
   </div>
-</div>
+</section>
 <!-- ================= BOTONES FLOTANTES ================= -->
 
 <div class="tts-float" id="tts-float" role="group" aria-label="Control de lectura en voz alta">
@@ -957,71 +954,6 @@ con enfoque social.
       b.focus({ preventScroll: true });
     }
   });
-
-  /* ---------- Visores de infografía y video ---------- */
-  (function () {
-    var infographic = $('#grafico-infografia iframe');
-    var infographicOpen = $('#infografia-open');
-    var link = $('#yt-link'), videoOpen = $('#yt-open');
-    var dialog = $('#media-dialog'), frame = $('#media-frame'), close = $('#media-close');
-    var opener = null;
-    var inerted = [];
-
-    function ytId(url) {
-      var m = String(url).match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
-      return m ? m[1] : null;
-    }
-
-    var id = ytId(link.getAttribute('href'));
-    if (id) {
-      link.parentNode.hidden = false;
-      videoOpen.parentNode.hidden = false;
-      videoOpen.disabled = false;
-    }
-
-    function openMedia(kind, src, title, source) {
-      opener = source;
-      dialog.dataset.kind = kind;
-      frame.title = title;
-      frame.src = src;
-      dialog.hidden = false;
-      var current = dialog;
-      while (current.parentElement) {
-        Array.prototype.forEach.call(current.parentElement.children, function (child) {
-          if (child !== current && !child.inert) { child.inert = true; inerted.push(child); }
-        });
-        current = current.parentElement;
-        if (current === document.body) break;
-      }
-      document.body.classList.add('lock');
-      close.focus();
-    }
-
-    function closeMedia() {
-      dialog.hidden = true;
-      frame.removeAttribute('src');
-      inerted.forEach(function (child) { child.inert = false; });
-      inerted = [];
-      document.body.classList.remove('lock');
-      if (opener) opener.focus();
-    }
-
-    infographicOpen.addEventListener('click', function () {
-      openMedia('infografia', infographic.getAttribute('src'), 'Infografía: Recoleta y Providencia', infographicOpen);
-    });
-    videoOpen.addEventListener('click', function () {
-      if (id) openMedia('video', 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0', 'Reportaje audiovisual sobre el barrio Bellavista', videoOpen);
-    });
-    close.addEventListener('click', closeMedia);
-    dialog.addEventListener('click', function (e) { if (e.target === dialog) closeMedia(); });
-    dialog.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { e.preventDefault(); closeMedia(); }
-      if (e.key === 'Tab') {
-        if (e.shiftKey && document.activeElement === close) { e.preventDefault(); frame.focus(); }
-        else if (!e.shiftKey && document.activeElement === frame) { e.preventDefault(); close.focus(); }
-      }
-    });
-  })();
 
   /* ---------- Tamaño de texto ---------- */
   var sizes = [1, 1.125, 1.25, 1.4, 1.6];

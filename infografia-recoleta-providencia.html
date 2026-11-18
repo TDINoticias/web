@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Infografía de TDI Noticias sobre brechas de acceso digital en Recoleta y Providencia.">
+<title>¿Conectados en igualdad? · Infografía | TDI Noticias</title>
+<link rel="icon"
+href="https://raw.githubusercontent.com/pabloalarcona5-lgtm/tdi_noticias_repository/refs/heads/main/000-COLOR-VECTOR.svg"
+type="image/png">
+
+<style>
+:root {
+  --primary: #003366;
+  --accent: #e63946;
+  --brand: #C01113;
+  --light: #f8f9fa;
+  --dark: #1d3557;
+  --transition: all 0.3s ease;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  background-color: #f4f7f6;
+  color: #333;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+
+/* --- Header (igual que el resto del sitio) --- */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  background-color: #C01113;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.logo-link { text-decoration: none; display: flex; align-items: center; }
+
+header .logo img { height: 98px; width: auto; display: block; transition: var(--transition); }
+
+nav ul { display: flex; list-style: none; gap: 20px; margin: 0; padding: 0; flex-wrap: wrap; }
+
+nav a { color: white; text-decoration: none; font-weight: 500; transition: var(--transition); }
+nav a:hover { color: var(--accent); }
+nav a:focus-visible, .logo-link:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+/* --- Accesibilidad: enlace para saltar al contenido --- */
+
+.skip-link {
+  position: absolute; left: 12px; top: -80px; z-index: 2000;
+  background: #fff; color: #C01113; font-weight: 800;
+  padding: 12px 18px; border-radius: 0 0 10px 10px;
+  text-decoration: none; box-shadow: 0 4px 14px rgba(0,0,0,.35);
+}
+.skip-link:focus { top: 0; outline: 3px solid var(--primary); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+[hidden] { display: none !important; }
+
+/* --- Botones generales --- */
+
+.btn {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  font: inherit; font-weight: 700; font-size: .9rem;
+  min-height: 44px; min-width: 44px; padding: 0 16px;
+  border-radius: 999px; border: 2px solid var(--primary);
+  background: #fff; color: var(--primary); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  transition: var(--transition);
+}
+.btn:hover:not(:disabled) { background: #eef4fa; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn:focus-visible, .to-top:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* --- Accesibilidad flotante (izquierda) --- */
+
+.a11y-dock {
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left));
+  top: clamp(110px, 32vh, 300px);
+  z-index: 1150;
+  width: 48px;
+  height: 48px;
+}
+@media (max-width: 520px) { .a11y-dock { width: 44px; height: 44px; } }
+
+.a11y-fab {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  width: 100%; height: 100%; padding: 0;
+  touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
+  border-radius: 50%;
+  border: 2px solid rgba(192,17,19,.9);
+  background: rgba(192,17,19,.55);
+  color: #fff;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  box-shadow: 0 4px 14px rgba(0,0,0,.25);
+  transition: var(--transition);
+}
+.a11y-fab:hover, .a11y-fab[aria-expanded="true"] { background: rgba(192,17,19,.92); }
+.a11y-fab.dragging { cursor: grabbing; transition: none; background: rgba(192,17,19,.92); }
+.a11y-fab:focus-visible, .fbtn:focus-visible { outline: 3px solid #111; outline-offset: 3px; box-shadow: 0 0 0 6px #fff; }
+
+.a11y-panel {
+  position: absolute; left: 0; right: 0; top: calc(100% + 10px);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 2px 0;
+  opacity: 0; visibility: hidden; transform: translateY(-8px);
+  transition: opacity .22s ease, transform .22s ease, visibility .22s;
+}
+.a11y-panel.open { opacity: 1; visibility: visible; transform: none; }
+.a11y-dock.up .a11y-panel { top: auto; bottom: calc(100% + 10px); flex-direction: column-reverse; transform: translateY(8px); }
+.a11y-dock.up .a11y-panel.open { transform: none; }
+
+.fbtn {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  font: inherit; font-weight: 800; font-size: .85rem; line-height: 1;
+  width: 40px; height: 40px; flex: 0 0 auto; padding: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(192,17,19,.85);
+  background: rgba(255,255,255,.92);
+  color: #8f0d0f;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 3px 10px rgba(0,0,0,.2);
+  transition: var(--transition);
+}
+.fbtn:hover:not(:disabled) { background: #fff; transform: scale(1.06); }
+.fbtn:disabled { opacity: .4; cursor: not-allowed; }
+.fbtn[aria-pressed="true"] { background: #111; color: #ffe14d; border-color: #111; }
+@media (pointer: coarse) { .fbtn { width: 44px; height: 44px; } }
+
+/* --- Portada de la noticia (título arriba, imagen abajo, en todas las pantallas) --- */
+
+.hero {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 5% 14px;
+}
+
+.kicker {
+  font-size: .75rem; font-weight: 900; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--brand); margin: 0 0 14px;
+}
+
+.hero h1 {
+  font-size: clamp(28px, 4.4vw, 52px);
+  line-height: 1.1; letter-spacing: -.02em;
+  margin: 0 0 22px; color: #16191d; font-weight: 800;
+  text-wrap: balance;
+  max-width: 900px;
+}
+.hero h1:focus { outline: none; }
+
+.byline { margin: 0; font-size: .98rem; color: #3d4650; }
+.byline strong { color: #16191d; }
+
+.readtime { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; font-size: .82rem; color: #66707a; }
+
+.hero figure { margin: 30px 0 0; width: 100%; }
+
+.hero img {
+  display: block; width: 100%; height: auto;
+  aspect-ratio: 16 / 9; object-fit: cover; object-position: center;
+  border-radius: 14px;
+  box-shadow: 0 14px 36px rgba(20,33,45,.18);
+}
+
+.hero figcaption { margin-top: 10px; font-size: .75rem; color: #66707a; }
+
+/* --- Texto de la noticia --- */
+
+.story {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 34px 5% 30px;
+  font-size: var(--fs, 1.125rem);
+  overflow-wrap: break-word;
+}
+
+.story p { font-size: 1em; line-height: 1.8; color: #252a2f; margin: 0 0 1.3em; }
+.story .lede { font-size: 1.12em; font-weight: 500; color: #1d2731; }
+
+.story h2 {
+  font-size: clamp(1.5rem, 3.2vw, 2rem);
+  line-height: 1.15; letter-spacing: -.01em;
+  margin: 2.1em 0 .8em; color: var(--primary);
+  border-left: 5px solid var(--brand); padding-left: 14px;
+}
+
+.story p.quote { border-left: 4px solid #d6dde3; padding-left: 18px; color: #2f3943; font-style: italic; }
+
+.tts-active {
+  background: #fff3cd;
+  box-shadow: -10px 0 0 #fff3cd, 10px 0 0 #fff3cd;
+  border-radius: 2px;
+}
+
+/* --- Gráficos interactivos (iframes de Apps Script) --- */
+
+.grafico {
+  --w: min(1100px, 92vw);
+  width: var(--w);
+  margin: 2.2em 0 2.4em calc(50% - var(--w) / 2);
+}
+
+.grafico-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 7 / 5;
+  background: #e9eef2;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(20,33,45,.18);
+}
+
+.grafico iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+
+.grafico-actions { text-align: center; margin-top: 10px; }
+
+.grafico-expand {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  font: inherit; font-weight: 700; font-size: .85rem;
+  min-height: 40px; padding: 0 16px; border-radius: 999px;
+  border: 2px solid var(--primary); background: #fff; color: var(--primary);
+  cursor: pointer; transition: var(--transition);
+}
+.grafico-expand:hover { background: #eef4fa; }
+.grafico-expand:focus-visible, .grafico-close:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.grafico-close {
+  display: none;
+  position: absolute; z-index: 2;
+  top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right));
+  width: 44px; height: 44px; padding: 0; border-radius: 50%;
+  border: 2px solid #fff; background: rgba(192,17,19,.92); color: #fff;
+  font-size: 1.1rem; font-weight: 800; cursor: pointer;
+  align-items: center; justify-content: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,.4);
+}
+
+.grafico-box.expanded {
+  position: fixed; inset: 0; z-index: 2000;
+  width: 100vw; height: 100vh; height: 100dvh;
+  aspect-ratio: auto; border-radius: 0; box-shadow: none;
+  background: #0d1b3d;
+}
+.grafico-box.expanded .grafico-close { display: flex; }
+body.lock { overflow: hidden; }
+
+.story .grafico figcaption {
+  font-size: .8rem; line-height: 1.45; color: #66707a;
+  margin: 8px auto 0; text-align: center;
+}
+
+/* --- Infografía de Drive (reusa el botón de pantalla completa de los gráficos) --- */
+
+.grafico.grafico-infografia { --w: min(820px, 92vw); }
+.grafico-infografia .grafico-box { aspect-ratio: 4 / 5; background: #fff; }
+
+.grafico-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+a.grafico-expand { display: inline-flex; align-items: center; text-decoration: none; }
+
+/* --- Enlaces finales del reportaje --- */
+
+.cierre-links {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start;
+  gap: 18px; margin: 2.4em 0 .5em;
+}
+
+.cierre-col {
+  flex: 1 1 260px; max-width: 340px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+
+.cierre-link {
+  width: 100%; min-height: 64px; padding: 14px 20px;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-weight: 700; font-size: .95rem; line-height: 1.35; text-decoration: none;
+  border-radius: 14px; border: 2px solid var(--primary); color: var(--primary); background: #fff;
+  transition: var(--transition);
+}
+.cierre-link:hover { background: #eef4fa; }
+.cierre-link.video { background: var(--brand); border-color: var(--brand); color: #fff; }
+.cierre-link.video:hover { background: #9d0d0f; }
+.cierre-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.story .cierre-sub { margin: 0; font-size: .9rem; line-height: 1.4; color: #3d4650; text-align: center; }
+
+.cierre-more {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  font: inherit; font-weight: 800; color: var(--brand);
+  background: none; border: 0; padding: 6px 2px; min-height: 36px;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.cierre-more:hover { color: #9d0d0f; }
+.cierre-more:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.yt-wrap { margin: 1.6em auto 0; width: min(900px, 100%); }
+.yt-box {
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  background: #000; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 10px 28px rgba(20,33,45,.18);
+}
+.yt-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+
+/* Enlaces de cierre y visor de recursos */
+.cierre-links { display: block; text-align: left; }
+.story .cierre-links p { margin: .7em 0; }
+.cierre-links .cierre-more { min-height: 0; padding: 0; }
+.cierre-links a { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+.cierre-links [aria-disabled="true"] { color: inherit; text-decoration: none; }
+.media-dialog { position: fixed; inset: 0; z-index: 1000; padding: 20px; background: rgba(0,0,0,.82); display: flex; align-items: center; justify-content: center; }
+.media-dialog[hidden] { display: none; }
+.media-panel { position: relative; width: min(900px,100%); max-height: 95vh; padding: 46px 12px 12px; background: #fff; border-radius: 12px; }
+.media-close { position: absolute; top: 8px; right: 10px; min-width: 36px; min-height: 36px; border: 0; background: transparent; color: #111; font-size: 1.5rem; cursor: pointer; }
+.media-frame { width: 100%; height: min(75vh,700px); border: 0; display: block; }
+.media-dialog[data-kind="video"] .media-frame { height: auto; aspect-ratio: 16 / 9; }
+
+/* --- Botón volver arriba y reproductor flotante --- */
+
+.to-top {
+  position: fixed; right: 20px; bottom: 20px;
+  width: 56px; height: 56px; border-radius: 50%; border: 0;
+  background: var(--brand); color: #fff; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 22px rgba(0,0,0,.3);
+  opacity: 0; visibility: hidden; transform: translateY(12px);
+  transition: opacity .25s ease, transform .25s ease, visibility .25s;
+  z-index: 1100;
+}
+.to-top.show { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { background: #9d0d0f; }
+
+.tts-float {
+  position: fixed; left: 20px; bottom: 20px; z-index: 1100;
+  display: none; gap: 8px; padding: 8px; border-radius: 999px;
+  background: #fff; box-shadow: 0 8px 26px rgba(0,0,0,.3); border: 1px solid #d9dfe4;
+}
+.tts-float.show { display: flex; }
+
+/* --- Suscripción y footer (igual que el resto del sitio) --- */
+
+.footer-app-container {
+  margin: 40px auto; width: 100%; max-width: 900px;
+  border-radius: 15px; overflow: hidden; background: transparent;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+.footer-app-container iframe { width: 100%; border: none; display: block; }
+
+footer { background-color: #C01113; color: white; padding: 60px 5% 20px; }
+
+.footer-content {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px;
+  max-width: 1200px; margin: 0 auto 40px auto; text-align: left;
+}
+.footer-section { flex: 1; min-width: 250px; }
+.footer-section h3 {
+  color: white; margin-bottom: 15px; font-size: 1.2rem;
+  border-bottom: 2px solid var(--accent); padding-bottom: 10px; display: inline-block;
+}
+.footer-section p, .footer-section ul { color: rgba(255,255,255,0.9); font-size: 0.95rem; line-height: 1.6; }
+.footer-section ul { list-style: none; padding: 0; margin: 0; }
+.footer-section ul li { margin-bottom: 8px; }
+.footer-section a {
+  color: white; text-decoration: none; transition: var(--transition);
+  display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+}
+.footer-section a:hover { color: #ffb4b4; }
+.footer-info {
+  margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2);
+  font-size: 0.85rem; opacity: 0.8; text-align: center;
+}
+
+/* --- Alto contraste --- */
+
+body.hc { background: #000; color: #fff; }
+body.hc .fbtn { background: #000; color: #fff; border-color: #fff; }
+body.hc .fbtn[aria-pressed="true"] { background: #ffe14d; color: #000; border-color: #ffe14d; }
+body.hc .a11y-fab { background: rgba(0,0,0,.85); border-color: #ffe14d; color: #ffe14d; }
+body.hc .btn, body.hc .grafico-expand { background: #000; color: #fff; border-color: #fff; }
+body.hc .tts-float { background: #000; border-color: #fff; }
+body.hc .kicker, body.hc .story h2, body.hc .refs h2 { color: #ffe14d; }
+body.hc .story h2 { border-color: #ffe14d; }
+body.hc .hero h1, body.hc .byline strong { color: #fff; }
+body.hc .byline, body.hc .readtime, body.hc .hero figcaption, body.hc .story .grafico figcaption { color: #e8e8e8; }
+body.hc .story p, body.hc .story .lede, body.hc .story p.quote { color: #fff; }
+body.hc .story p.quote { border-color: #ffe14d; }
+body.hc .tts-active { background: #2b2b2b; box-shadow: -10px 0 0 #2b2b2b, 10px 0 0 #2b2b2b; outline: 2px solid #ffe14d; }
+body.hc .sub-section { background: #000 !important; }
+body.hc .cierre-link { background: #000; color: #fff; border-color: #fff; }
+body.hc .cierre-link.video { background: #ffe14d; color: #000; border-color: #ffe14d; }
+body.hc .story .cierre-sub { color: #fff; }
+body.hc .cierre-more { color: #ffe14d; }
+
+/* --- Responsive --- */
+
+@media (min-width: 1500px) {
+  .story { max-width: 800px; }
+  .hero { max-width: 1180px; }
+}
+
+@media (max-width: 1280px) { nav ul { gap: 16px; } }
+
+@media (max-width: 860px) {
+  .hero { padding-top: 30px; }
+  .hero figure { margin-top: 24px; }
+  .story { padding-top: 22px; }
+}
+
+@media (max-width: 768px) {
+  header { flex-direction: column; gap: 12px; text-align: center; position: static; }
+  header .logo img { height: 75px; margin: 0 auto; }
+  nav ul { justify-content: center; gap: 10px 18px; }
+  .footer-app-container iframe { height: 680px !important; }
+  .footer-content { flex-direction: column; text-align: center; }
+  .footer-section { min-width: 0; }
+  .footer-section h3 { display: block; border-bottom: none; }
+  .footer-section a { justify-content: center; }
+  .hero, .story { padding-left: 18px; padding-right: 18px; }
+  .story h2 { padding-left: 12px; }
+}
+
+/* Gráficos en pantallas angostas: formato vertical para que se vean completos con sus botones */
+@media (max-width: 700px) {
+  .grafico { --w: 96vw; }
+  .grafico-box { aspect-ratio: 3 / 4; border-radius: 10px; }
+  .grafico-infografia .grafico-box { aspect-ratio: 3 / 4; }
+  .cierre-col { flex-basis: 100%; max-width: 100%; }
+}
+
+@media (max-width: 520px) {
+  .tts-float { left: 12px; right: 12px; bottom: 82px; justify-content: center; }
+  .tts-float .btn { flex: 1; }
+  .to-top { right: 14px; bottom: 14px; width: 52px; height: 52px; }
+  .hero h1 { letter-spacing: -.01em; }
+  .story p.quote { padding-left: 14px; }
+}
+
+/* Pantallas de poca altura (celular horizontal, notebooks pequeños) */
+@media (max-height: 640px) {
+  .a11y-dock { top: 70px; }
+  .a11y-panel { gap: 6px; }
+  .fbtn { width: 36px; height: 36px; }
+  header { position: static; }
+  header .logo img { height: 64px; }
+}
+
+@media print {
+  .skip-link, .a11y-dock, .to-top, .tts-float, .sub-section, .grafico, .cierre-links, .yt-wrap, footer, nav { display: none !important; }
+  header { position: static; box-shadow: none; }
+  body { background: #fff; }
+  .hero { padding-top: 10px; }
+}
+</style>
+<link rel="stylesheet" href="transmedia.css">
+<script src="transmedia.js" defer></script>
+</head>
+<body class="tm-page">
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header>
+
+<a href="index.html" class="logo-link">
+  <div class="logo">
+    <img
+      src="https://raw.githubusercontent.com/pabloalarcona5-lgtm/tdi_noticias_repository/refs/heads/main/000-CONTRASTE-VECTOR.svg"
+      alt="TDI Noticias">
+  </div>
+</a>
+
+<nav aria-label="Navegación principal">
+<ul>
+  <li><a href="index.html">Inicio</a></li>
+  <li><a href="nosotros.html">Nosotros</a></li>
+  <li><a href="#">Más Noticias</a></li>
+  <li><a href="reportaje.html">Reportaje Multimedia</a></li>
+  <li><a href="https://sites.google.com/view/tdinoticias/juega-aqu%C3%AD">Juega Aquí</a></li>
+</ul>
+</nav>
+
+</header>
+<main id="contenido">
+<div class="hero">
+  <p class="kicker">Especial transmedia · Infografía</p>
+  <h1>¿Conectados en igualdad?</h1>
+  <p>Explora visualmente las brechas de acceso digital entre hogares de Recoleta y Providencia. Esta infografía aporta una comparación propia a la investigación territorial.</p>
+</div>
+<article class="story">
+<figure class="grafico grafico-infografia" id="grafico-infografia">
+  <div class="grafico-box">
+    <iframe src="https://drive.google.com/file/d/1pvaTaEWsbO4hqi9edC9tTLbp1lNj0rZs/preview" title="Infografía del reportaje: Recoleta y Providencia" loading="lazy" allowfullscreen></iframe>
+    <button type="button" class="grafico-close" aria-label="Cerrar vista ampliada">✕</button>
+  </div>
+  <div class="grafico-actions">
+    <button type="button" class="grafico-expand" aria-expanded="false" aria-label="Ver la infografía en pantalla completa">⛶ Ver en pantalla completa</button>
+    <a class="grafico-expand" href="https://drive.google.com/file/d/1pvaTaEWsbO4hqi9edC9tTLbp1lNj0rZs/view?usp=sharing" target="_blank" rel="noopener noreferrer">Ver en Drive / descargar</a>
+  </div>
+  <figcaption>Infografía: Recoleta y Providencia en resumen. Elaboración propia.</figcaption>
+</figure>
+<nav class="tm-nav" aria-label="Otros productos del especial">
+  <a href="desigualdad-recoleta-providencia.html">Leer el reportaje escrito</a>
+  <a href="audiovisual-bellavista.html" data-video-ready hidden>Explorar el audiovisual de Bellavista</a>
+  <a data-video-youtube data-video-ready hidden target="_blank" rel="noopener noreferrer">Ver el audiovisual en YouTube</a>
+  <span data-video-pending>Reportaje audiovisual de Bellavista: en preparación</span>
+  <a href="desigualdad-recoleta-providencia.html#especial-transmedia">Volver al especial transmedia</a>
+</nav>
+</article>
+</main>
+<!-- ================= SUSCRIPCIÓN ================= -->
+
+<section class="sub-section" style="padding:20px 5%;background-color:#f4f7f6;">
+
+<div class="footer-app-container">
+
+<iframe
+  src="https://script.google.com/macros/s/AKfycbxa8XrjQguyKWYRzn9mU69DJtISm5nIOeZVlozqG2tqoK9MQhW_b8d-8KwyyLqeNTQXsg/exec"
+  title="Aplicación de suscripción TDI Noticias"
+  loading="lazy"
+  style="width:100%;height:600px;border:none;overflow:hidden;border-radius:10px;">
+</iframe>
+
+</div>
+
+</section>
+
+
+<footer>
+
+<div class="footer-content">
+
+<div class="footer-section">
+<h3>Quiénes Somos</h3>
+<p>
+Somos un equipo de estudiantes de la
+Universidad Autónoma de Chile, de la
+sede en Santiago de Chile.
+
+TDI Noticias busca comunicar la verdad,
+con estilo auténtico y con una mirada crítica,
+acercándose a la objetividad, la justicia y
+el respeto por todas las opiniones.
+
+Creemos en la democratización de la información,
+en la participación ciudadana, la denuncia
+de los abusos y la prosperidad de nuestro país
+con enfoque social.
+</p>
+</div>
+
+<div class="footer-section">
+<h3>Nuestro Equipo (TDI)</h3>
+<ul>
+<li>Pablo Alarcón</li>
+<li>Fernanda Marín</li>
+<li>Luciano Poblete</li>
+<li>Luciano Salazar</li>
+<li>Mateo Segovia</li>
+</ul>
+</div>
+
+<div class="footer-section">
+<h3>Contacto y Redes Sociales</h3>
+<a href="https://instagram.com/TDI.cl" target="_blank" rel="noopener noreferrer">📸 Instagram: @TDI.cl</a>
+<a href="tel:+56963211443">📞 Contacto: +569 63211443</a>
+<a href="mailto:tdimediocontacto@gmail.com">✉️ Correo: tdimediocontacto@gmail.com</a>
+</div>
+
+</div>
+
+<div class="footer-info">
+<p>&copy; 2026 - TDI NOTICIAS. Todos los derechos reservados.</p>
+</div>
+
+</footer>
+</body>
+</html>
