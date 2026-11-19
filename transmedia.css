@@ -15,7 +15,7 @@
 .tm-page .story { max-width: 1000px; }
 .tm-page .grafico-infografia { margin: 0 auto; }
 .tm-video { width: min(900px, 100%); margin: 24px auto; }
-.tm-video iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; display: block; }
+.tm-video video { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; display: block; }
 .tm-section a:focus-visible, .tm-nav a:focus-visible, .tm-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 768px) { .tm-section { padding-left: 18px; padding-right: 18px; scroll-margin-top: 16px; } .tm-grid { grid-template-columns: 1fr; } }
 @media print { .tm-section, .tm-nav { display: none !important; } }

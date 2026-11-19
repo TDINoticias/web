@@ -519,10 +519,11 @@ body.hc .cierre-more { color: #ffe14d; }
   <p>Una pieza audiovisual centrada en el barrio Bellavista, complementaria a la investigación escrita y a la exploración visual de datos.</p>
 </div>
 <article class="story">
-  <p data-video-pending>El reportaje audiovisual está en preparación.</p>
-  <div class="tm-video" data-video-ready hidden>
-    <iframe id="bellavista-video" title="Reportaje audiovisual sobre el barrio Bellavista" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-    <p><a data-video-youtube target="_blank" rel="noopener noreferrer">Ver este reportaje en YouTube</a></p>
+  <div class="tm-video">
+    <video controls preload="metadata" playsinline aria-label="Reportaje audiovisual sobre el barrio Bellavista">
+      <source src="reportaje-bellavista.mp4" type="video/mp4">
+      Tu navegador no admite la reproducción de este video.
+    </video>
   </div>
   <nav class="tm-nav" aria-label="Otros productos del especial">
     <a href="desigualdad-recoleta-providencia.html">Leer el reportaje escrito</a>
