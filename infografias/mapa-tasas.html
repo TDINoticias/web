@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<script src="https://www.gstatic.com/charts/loader.js" type="text/javascript"></script>
+<style>
+      body { margin: 0; padding: 0; background-color: #C01113; overflow: hidden; position: relative; font-family: 'Segoe UI', sans-serif; }
+      #regions_div { width: 100vw; height: 100vh; }
+
+
+      svg path { transition: filter 0.3s ease, stroke-width 0.3s ease, stroke 0.3s ease !important; }
+      svg path:hover {
+          filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 20px rgba(255, 200, 200, 0.8)) !important;
+          stroke: #ffffff !important; stroke-width: 2px !important; cursor: pointer !important; outline: none !important;
+      }
+
+
+      .google-visualization-tooltip {
+          border: 1px solid #ffffff !important;
+          box-shadow: 0 5px 15px rgba(0,0,0,0.5) !important;
+          border-radius: 5px !important;
+          background-color: rgba(255, 255, 255, 0.95) !important;
+          padding: 8px 12px !important;
+          font-family: 'Segoe UI', sans-serif !important;
+          margin-left: 45px !important;
+          margin-top: -15px !important;
+          pointer-events: none !important;
+          z-index: 9999 !important;
+      }
+
+
+      .legend-info {
+          position: absolute; bottom: 85px; left: 20px; background: rgba(255,255,255,0.95);
+          padding: 10px 12px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+          max-width: 200px; color: #333; font-size: 10px; line-height: 1.3; pointer-events: none; z-index: 1000;
+      }
+      .legend-info strong { color: #C01113; font-size: 11px; }
+
+
+      .heart-container {
+          position: absolute; top: 25px; right: 30px; display: flex; flex-direction: column;
+          align-items: center; justify-content: center; text-align: center; pointer-events: none; z-index: 1000;
+      }
+      .heart-box {
+          width: 130px; height: 130px; display: flex; justify-content: center; align-items: center;
+          color: white; font-weight: bold; font-size: 1.8rem; text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+          margin-bottom: 10px; position: relative;
+      }
+      .heart-box img { width: 100%; height: 100%; object-fit: contain; position: absolute; top:0; left:0; z-index: 1;}
+      .heart-box span { position: relative; z-index: 2; margin-bottom: 10px; font-family: 'Segoe UI', sans-serif;}
+
+      @keyframes heartbeat { 0% { transform: scale(1); } 15% { transform: scale(1.2); } 30% { transform: scale(1); } 45% { transform: scale(1.2); } 100% { transform: scale(1); } }
+
+      .country-label {
+          font-size: 1.1rem; font-weight: bold; font-family: 'Segoe UI', sans-serif; color: white;
+          text-shadow: 0 2px 4px rgba(0,0,0,0.8); background: rgba(0,0,0,0.3);
+          padding: 5px 15px; border-radius: 20px;
+      }
+
+
+      #no-data-tooltip {
+          position: absolute; display: none; pointer-events: none; background-color: rgba(255, 255, 255, 0.95);
+          border: 1px solid #ffffff; box-shadow: 0 5px 15px rgba(0,0,0,0.5); border-radius: 5px;
+          padding: 8px 12px; font-size: 13px; color: #666; font-weight: bold; z-index: 9999; margin-left: 15px; margin-top: 15px;
+      }
+
+
+      #audio-btn {
+          display: none;
+          position: absolute; top: 25px; left: 20px; background: white; color: #C01113;
+          padding: 10px 18px; border-radius: 25px; font-weight: bold; cursor: pointer;
+          box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 2000; font-size: 12px;
+          transition: transform 0.2s, background 0.3s; font-family: 'Segoe UI', sans-serif;
+      }
+      #audio-btn:hover { transform: scale(1.05); background: #f0f0f0; }
+
+      @media (max-width: 768px) {
+          #audio-btn { display: block; }
+          .heart-container { top: 15px; right: 15px; transform: scale(0.85); }
+      }
+
+#audio-btn {display:block;border:1px solid #e6b3a4;top:14px;left:12px}
+#audio-btn:focus-visible {outline:3px solid #f8dca5;outline-offset:2px}
+.heart-box {font-size:1.4rem}
+@media(max-width:600px){.legend-info{bottom:20px;left:8px;max-width:150px}.heart-container{right:4px;top:60px;transform:scale(.66);transform-origin:top right}.google-visualization-tooltip{margin-left:0!important}}
+@media(prefers-reduced-motion:reduce){#heart-img{animation:none!important}}
+</style>
+</head>
+<body>
+<button aria-pressed="false" id="audio-btn" type="button">🔇 Activar sonido</button>
+<div id="regions_div"></div>
+<div class="heart-container">
+<div class="heart-box">
+<img alt="Corazón" id="heart-img" src="../assets/trasplantes/originales/fVDVcHM.png" style="animation: heartbeat 1.5s infinite;"/>
+<span id="map-rate">...</span>
+</div>
+<div class="country-label" id="map-country">Pasa el cursor</div>
+</div>
+<div class="legend-info">
+<strong>¿Qué indica la barra de color?</strong><br/><br/>
+        La barra inferior representa la escala de donación mundial.<br/>
+        El extremo izquierdo (<strong>0.01</strong>) señala a los países con las tasas más bajas, y el derecho (<strong>49.38</strong>) al líder mundial en donaciones.<br/><br/>
+
+</div>
+<div id="no-data-tooltip">País sin datos registrados</div>
+<script type="text/javascript">
+      google.charts.load('current', {'packages':['geochart'], 'language': 'es'});
+      google.charts.setOnLoadCallback(drawRegionsMap);
+
+      // Base de datos para el rastreador del corazón
+      var countriesData = {
+        'España': 49.38, 'Estados Unidos': 48.04, 'Portugal': 36.8, 'Bélgica': 32.7,
+        'Eslovenia': 30.95, 'Italia': 29.39, 'Croacia': 29, 'República Checa': 28.48,
+        'Finlandia': 28.2, 'Francia': 27.63, 'Bielorrusia': 25.26, 'Suecia': 25.2,
+        'Islandia': 25.19, 'Canadá': 24.54, 'Estonia': 23.07, 'Suiza': 22.73,
+        'Reino Unido': 22.35, 'Noruega': 22.2, 'Austria': 20.89, 'Uruguay': 19.71,
+        'Lituania': 19.63, 'Australia': 19.43, 'Dinamarca': 19.2, 'Brasil': 18.65,
+        'Irlanda': 18.63, 'Argentina': 17.81, 'Países Bajos': 17.27, 'Letonia': 13.89,
+        'Polonia': 13.8, 'Hungría': 12.8, 'Irán': 12.57, 'Nueva Zelanda': 12.31,
+        'Chipre': 11.91, 'Eslovaquia': 11.72, 'Alemania': 11.58, 'Israel': 11.2,
+        'Luxemburgo': 10, 'Chile': 9.8, 'Corea del Sur': 9.32, 'Emiratos Árabes Unidos': 9.16,
+        'Grecia': 8.45, 'Kuwait': 7.67, 'Colombia': 7.45, 'Qatar': 7.41,
+        'Tailandia': 6.21, 'Taiwán': 5.85, 'Ecuador': 4.8, 'Singapur': 4.67,
+        'China': 4.5, 'Rumania': 4.12, 'Ucrania': 4.06, 'Arabia Saudita': 4,
+        'Costa Rica': 4, 'México': 3.99, 'Turquía': 3.58, 'Sri Lanka': 3.38,
+        'Bulgaria': 3.28, 'Hong Kong': 3.2, 'Paraguay': 3, 'Panamá': 2.7,
+        'Malta': 2, 'Macedonia': 1.9, 'Serbia': 1.8, 'Perú': 1.45,
+        'Túnez': 1.36, 'Malasia': 1.25, 'Japón': 1.18, 'India': 0.77,
+        'República Dominicana': 0.71, 'Cuba': 0.63, 'Bosnia y Herzegovina': 0.6,
+        'Mongolia': 0.59, 'Omán': 0.43, 'Guatemala': 0.4, 'Kazajistán': 0.36,
+        'Moldova': 0.3, 'Bolivia': 0.3, 'Vietnam': 0.15, 'Filipinas': 0.13,
+        'Pakistán': 0.01, 'Bangladesh': 0.01
+      };
+
+      // SISTEMA DE AUDIO
+      var audioCtx = null;
+      var heartbeatTimeout = null;
+      var isPlaying = false;
+      var currentAnimSpeed = 1.5;
+
+
+      let enabled = false, visible = true, mapMeter;
+      const audioButton = document.getElementById('audio-btn');
+      const localFile = location.protocol === 'file:';
+      function mute() {
+          enabled = false;
+          stopAudioHeartbeat();
+          if (mapMeter) mapMeter.disconnect();
+          audioButton.setAttribute('aria-pressed','false');
+          audioButton.textContent = '🔇 Activar sonido';
+      }
+      audioButton.onclick = async () => {
+          if (enabled) { mute(); return; }
+          try {
+              if (!audioCtx) {
+                  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                  mapMeter = audioCtx.createAnalyser();
+              }
+              await audioCtx.resume();
+              mapMeter.connect(audioCtx.destination);
+              enabled = true;
+              audioButton.setAttribute('aria-pressed','true');
+              audioButton.textContent = '🔊 Silenciar';
+              parent.postMessage({type:'tdi-audio-start'},localFile?'*':location.origin);
+          } catch (error) { mute(); }
+      };
+      addEventListener('message', event => {
+          if (event.source === parent && event.origin === (localFile?'null':location.origin)
+              && event.data?.type === 'tdi-audio-stop') mute();
+      });
+      new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting;
+          if (!visible) mute();
+      }).observe(document.getElementById('regions_div'));
+      document.addEventListener('visibilitychange', () => { if (document.hidden) mute(); });
+      addEventListener('pagehide', mute);
+
+      function playLubDub() {
+          if (!audioCtx || audioCtx.state !== 'running') return;
+          var now = audioCtx.currentTime;
+          try {
+              // Sonido base
+              var osc1 = audioCtx.createOscillator();
+              var gain1 = audioCtx.createGain();
+              osc1.type = 'sine';
+              osc1.frequency.setValueAtTime(60, now);
+              osc1.frequency.exponentialRampToValueAtTime(20, now + 0.1);
+              gain1.gain.setValueAtTime(0.8, now);
+              gain1.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+              osc1.connect(gain1); gain1.connect(mapMeter);
+              osc1.start(now); osc1.stop(now + 0.1);
+
+              // Sonido complementario
+              var osc2 = audioCtx.createOscillator();
+              var gain2 = audioCtx.createGain();
+              osc2.type = 'sine';
+              osc2.frequency.setValueAtTime(80, now + 0.15);
+              osc2.frequency.exponentialRampToValueAtTime(20, now + 0.25);
+              gain2.gain.setValueAtTime(0.5, now + 0.15);
+              gain2.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+              osc2.connect(gain2); gain2.connect(mapMeter);
+              osc2.start(now + 0.15); osc2.stop(now + 0.25);
+          } catch(e) {}
+      }
+
+      function loopHeartbeat() {
+          if (!isPlaying) return;
+          playLubDub();
+          heartbeatTimeout = setTimeout(loopHeartbeat, currentAnimSpeed * 1000);
+      }
+
+      function startAudioHeartbeat(speed) {
+          if (!enabled || !visible) return;
+          currentAnimSpeed = speed;
+          if (!isPlaying) {
+              isPlaying = true;
+              loopHeartbeat();
+          }
+      }
+
+      function stopAudioHeartbeat() {
+          isPlaying = false;
+          if (heartbeatTimeout) {
+              clearTimeout(heartbeatTimeout);
+              heartbeatTimeout = null;
+          }
+      }
+
+      // Permite que un clic en cualquier parte de la pantalla (PC) active los permisos de audio
+
+      // RENDERIZADO DEL MAPA
+      function drawRegionsMap() {
+        var data = google.visualization.arrayToDataTable([
+          ['País', 'Tasa de Donantes'],
+          [{v: 'ES', f: 'España'}, 49.38], [{v: 'US', f: 'Estados Unidos'}, 48.04], [{v: 'PT', f: 'Portugal'}, 36.8],
+          [{v: 'BE', f: 'Bélgica'}, 32.7], [{v: 'SI', f: 'Eslovenia'}, 30.95], [{v: 'IT', f: 'Italia'}, 29.39],
+          [{v: 'HR', f: 'Croacia'}, 29], [{v: 'CZ', f: 'República Checa'}, 28.48], [{v: 'FI', f: 'Finlandia'}, 28.2],
+          [{v: 'FR', f: 'Francia'}, 27.63], [{v: 'BY', f: 'Bielorrusia'}, 25.26], [{v: 'SE', f: 'Suecia'}, 25.2],
+          [{v: 'IS', f: 'Islandia'}, 25.19], [{v: 'CA', f: 'Canadá'}, 24.54], [{v: 'EE', f: 'Estonia'}, 23.07],
+          [{v: 'CH', f: 'Suiza'}, 22.73], [{v: 'GB', f: 'Reino Unido'}, 22.35], [{v: 'NO', f: 'Noruega'}, 22.2],
+          [{v: 'AT', f: 'Austria'}, 20.89], [{v: 'UY', f: 'Uruguay'}, 19.71], [{v: 'LT', f: 'Lituania'}, 19.63],
+          [{v: 'AU', f: 'Australia'}, 19.43], [{v: 'DK', f: 'Dinamarca'}, 19.2], [{v: 'BR', f: 'Brasil'}, 18.65],
+          [{v: 'IE', f: 'Irlanda'}, 18.63], [{v: 'AR', f: 'Argentina'}, 17.81], [{v: 'NL', f: 'Países Bajos'}, 17.27],
+          [{v: 'LV', f: 'Letonia'}, 13.89], [{v: 'PL', f: 'Polonia'}, 13.8], [{v: 'HU', f: 'Hungría'}, 12.8],
+          [{v: 'IR', f: 'Irán'}, 12.57], [{v: 'NZ', f: 'Nueva Zelanda'}, 12.31], [{v: 'CY', f: 'Chipre'}, 11.91],
+          [{v: 'SK', f: 'Eslovaquia'}, 11.72], [{v: 'DE', f: 'Alemania'}, 11.58], [{v: 'IL', f: 'Israel'}, 11.2],
+          [{v: 'LU', f: 'Luxemburgo'}, 10], [{v: 'CL', f: 'Chile'}, 9.8], [{v: 'KR', f: 'Corea del Sur'}, 9.32],
+          [{v: 'AE', f: 'Emiratos Árabes Unidos'}, 9.16], [{v: 'GR', f: 'Grecia'}, 8.45], [{v: 'KW', f: 'Kuwait'}, 7.67],
+          [{v: 'CO', f: 'Colombia'}, 7.45], [{v: 'QA', f: 'Qatar'}, 7.41], [{v: 'TH', f: 'Tailandia'}, 6.21],
+          [{v: 'TW', f: 'Taiwán'}, 5.85], [{v: 'EC', f: 'Ecuador'}, 4.8], [{v: 'SG', f: 'Singapur'}, 4.67],
+          [{v: 'CN', f: 'China'}, 4.5], [{v: 'RO', f: 'Rumania'}, 4.12], [{v: 'UA', f: 'Ucrania'}, 4.06],
+          [{v: 'SA', f: 'Arabia Saudita'}, 4], [{v: 'CR', f: 'Costa Rica'}, 4], [{v: 'MX', f: 'México'}, 3.99],
+          [{v: 'TR', f: 'Turquía'}, 3.58], [{v: 'LK', f: 'Sri Lanka'}, 3.38], [{v: 'BG', f: 'Bulgaria'}, 3.28],
+          [{v: 'HK', f: 'Hong Kong'}, 3.2], [{v: 'PY', f: 'Paraguay'}, 3], [{v: 'PA', f: 'Panamá'}, 2.7],
+          [{v: 'MT', f: 'Malta'}, 2], [{v: 'MK', f: 'Macedonia'}, 1.9], [{v: 'RS', f: 'Serbia'}, 1.8],
+          [{v: 'PE', f: 'Perú'}, 1.45], [{v: 'TN', f: 'Túnez'}, 1.36], [{v: 'MY', f: 'Malasia'}, 1.25],
+          [{v: 'JP', f: 'Japón'}, 1.18], [{v: 'IN', f: 'India'}, 0.77], [{v: 'DO', f: 'República Dominicana'}, 0.71],
+          [{v: 'CU', f: 'Cuba'}, 0.63], [{v: 'BA', f: 'Bosnia y Herzegovina'}, 0.6], [{v: 'MN', f: 'Mongolia'}, 0.59],
+          [{v: 'OM', f: 'Omán'}, 0.43], [{v: 'GT', f: 'Guatemala'}, 0.4], [{v: 'KZ', f: 'Kazajistán'}, 0.36],
+          [{v: 'MD', f: 'Moldova'}, 0.3], [{v: 'BO', f: 'Bolivia'}, 0.3], [{v: 'VN', f: 'Vietnam'}, 0.15],
+          [{v: 'PH', f: 'Filipinas'}, 0.13], [{v: 'PK', f: 'Pakistán'}, 0.01], [{v: 'BD', f: 'Bangladesh'}, 0.01]
+        ]);
+
+        var options = {
+          backgroundColor: '#C01113',
+          datalessRegionColor: '#e0e0e0',
+          defaultColor: '#f5f5f5',
+          colorAxis: {colors: ['#ffcccc', '#ff4d4d', '#cc0000', '#660000']},
+          tooltip: { isHtml: true }
+        };
+
+        var chart = new google.visualization.GeoChart(document.getElementById('regions_div'));
+        chart.draw(data, options);
+        addEventListener('resize', () => chart.draw(data, options));
+        google.visualization.events.addListener(chart, 'select', () => {
+            const row = chart.getSelection()[0]?.row;
+            if (row == null) return;
+            const rate = data.getValue(row, 1);
+            updateHeart(data.getFormattedValue(row, 0), String(rate).replace('.', ','), 1.6 - rate / 50 * 1.2);
+        });
+
+        // LECTOR DINÁMICO (Conecta el hover con el corazón)
+        var currentHoveredCountry = "";
+        setInterval(function() {
+            var tooltip = document.querySelector('.google-visualization-tooltip');
+            if (tooltip && tooltip.style.display !== 'none' && tooltip.style.opacity !== '0') {
+                var txt = tooltip.innerText || tooltip.textContent;
+                for (var c in countriesData) {
+                    if (txt.indexOf(c) !== -1) {
+                        if (currentHoveredCountry !== c) {
+                            currentHoveredCountry = c;
+                            var rate = countriesData[c];
+                            var animSpeed = 1.6 - (rate / 50) * 1.2;
+                            if (animSpeed < 0.25) animSpeed = 0.25;
+
+                            updateHeart(c, rate.toString().replace('.', ','), animSpeed);
+                        }
+                        break;
+                    }
+                }
+            } else {
+                if (currentHoveredCountry !== "") {
+                    currentHoveredCountry = "";
+                    resetHeart();
+                }
+            }
+        }, 100);
+
+        // ZONAS GRISES
+        document.getElementById('regions_div').addEventListener('pointerleave', stopAudioHeartbeat);
+        var noDataTooltip = document.getElementById('no-data-tooltip');
+        var regionsDiv = document.getElementById('regions_div');
+
+        regionsDiv.addEventListener('mousemove', function(e) {
+            if(e.target.tagName === 'path') {
+                var fillColor = e.target.getAttribute('fill');
+                if(fillColor === '#e0e0e0') {
+                    noDataTooltip.style.display = 'block';
+                    noDataTooltip.style.left = (e.pageX + 15) + 'px';
+                    noDataTooltip.style.top = (e.pageY + 15) + 'px';
+                    resetHeart();
+                } else {
+                    noDataTooltip.style.display = 'none';
+                }
+            } else {
+                noDataTooltip.style.display = 'none';
+            }
+        });
+
+        regionsDiv.addEventListener('mouseleave', function(e) {
+            noDataTooltip.style.display = 'none';
+        });
+      }
+
+      function updateHeart(country, rate, animSpeed) {
+          document.getElementById('map-rate').innerText = rate;
+          document.getElementById('map-country').innerText = country;
+          var heartImg = document.getElementById('heart-img');
+          heartImg.style.animation = 'heartbeat ' + animSpeed + 's infinite';
+          startAudioHeartbeat(animSpeed);
+      }
+
+      function resetHeart() {
+          document.getElementById('map-rate').innerText = "...";
+          document.getElementById('map-country').innerText = "Pasa el cursor";
+          var heartImg = document.getElementById('heart-img');
+          heartImg.style.animation = 'heartbeat 1.5s infinite';
+          stopAudioHeartbeat();
+      }
+    </script>
+</body></html>

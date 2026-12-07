@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="es"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Libro interactivo de Contraloría | TDI Noticias</title>
+
+
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0; padding: 0;
+            background-color: #666569;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            height: 100vh; overflow: hidden; font-family: 'DM Sans', sans-serif;
+        }
+
+        .book-section {
+            width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            perspective: 2500px; margin-top: 10px;
+        }
+
+        .book {
+            position: relative; width: 400px; height: 500px;
+            transform-style: preserve-3d; transition: transform 0.8s ease; display: block; margin: 0 auto;
+        }
+
+        .paper {
+            position: absolute; width: 100%; height: 100%; top: 0; left: 0;
+            transform-origin: left center; transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+            transform-style: preserve-3d; cursor: pointer;
+        }
+        .paper.flipped { transform: rotateY(-180deg); }
+
+        .front, .back {
+            position: absolute; width: 100%; height: 100%; top: 0; left: 0;
+            backface-visibility: hidden; background: #f4ecd8; border: 1px solid #c8b99c;
+            padding: 30px; box-sizing: border-box; overflow-y: auto; display: flex; flex-direction: column;
+        }
+
+        .front { box-shadow: inset 0 0 20px rgba(0,0,0,0.1); }
+        .back { transform: rotateY(180deg); box-shadow: inset 0 0 20px rgba(0,0,0,0.1), 5px 5px 15px rgba(0,0,0,0.2); }
+
+        h4 { color: #5a4a35; font-family: serif; text-align: center; border-bottom: 1px solid #c8b99c; padding-bottom: 10px; margin-top: 0; margin-bottom: 20px; font-weight: bold; font-size: 1.2rem;}
+        p { color: #333; font-size: 0.95rem; line-height: 1.6; text-align: justify; margin-bottom: 10px;}
+
+        .page-cover { background: #2b1b17; padding: 0; overflow: hidden; border: 4px solid #4a3424;}
+        .page-cover img { width: 100%; height: 100%; object-fit: cover; opacity: 0.95;}
+
+        .book-controls { text-align: center; margin-top: 40px; color: white; font-style: italic; font-size: 0.9rem;}
+
+        @media (max-width: 850px) {
+            .book { width: 300px; height: 400px; }
+            .front, .back { padding: 15px; }
+            h4 { font-size: 1rem; margin-bottom: 10px;}
+            p { font-size: 0.8rem; line-height: 1.4;}
+        }
+    html { color-scheme: light; }
+.book-section { margin-top: 0; }
+.book-controls { margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: center; }
+.book-controls button { color: #352717; border: 1px solid #b5a180; background: #f4ecd8; border-radius: 6px; padding: 8px 12px; font: inherit; cursor: pointer; }
+.book-controls button:disabled { opacity: .55; cursor: default; }
+.book-controls button:focus-visible, .book a:focus-visible { outline: 2px solid #edb451; outline-offset: 3px; }
+.book a { color: #44301b; }
+.paper[aria-hidden=true] { pointer-events: none; }
+@media (max-width: 850px) {
+    .book { width: min(300px, calc(100vw - 22px)); height: 390px; }
+}
+@media (prefers-reduced-motion: reduce) { .book, .paper { transition: none; } }
+
+    </style>
+  </head>
+  <body>
+
+    <audio id="sound-pageturn" src="https://www.dropbox.com/scl/fi/51tv16tl40rdpq1ndthpi/Turning-book-page-sound-effect-Pasando-p-gina-de-libro-efecto-de-sonido.mp3?rlkey=a0yg3faz3v5c6as7c12ecl4nz&amp;raw=1" preload="auto"></audio>
+
+    <div class="book-section">
+        <div class="book" id="book">
+            <div class="paper" id="p4" style="z-index: 1;" onclick="flipPaper(4)">
+                <div class="front">
+                    <h4>Página 6</h4>
+                    <p>Estas fallas revelan una problemática estructural. La Contraloría señala que el Estado chileno aún no ha formalizado la Política Nacional de Donación de Órganos, que la ley exige desde 2010. Es necesario un mayor control intrasistema, mecanismos de monitoreo y más supervisión, de lo contrario estamos hablando de una vulneración en el acceso igualitario de pacientes en lista de espera.</p>
+                </div>
+                <div class="back page-cover" style="display:flex; justify-content:center; align-items:center;">
+                    <h4 style="background:none; color:#d4c4a8; border:none; text-align: center; margin:0;">Contraloría General de la República</h4>
+                </div>
+            </div>
+            <div class="paper" id="p3" style="z-index: 2;" onclick="flipPaper(3)">
+                <div class="front">
+                    <h4>Página 4</h4>
+                    <p>Otra falla grave detectada por la Contraloría fue en el Hospital Clínico de la Mutual de Seguridad, donde se descubrió que, entre 2022 y 2023, se estarían realizando extracciones de órganos sin contar con la autorización sanitaria correspondiente. Por otra parte, más grave aún, tampoco realizaban la notificación obligatoria de potenciales donantes al sistema SIDOT.</p>
+                    <p>Tras esta observación, la Subsecretaría de Redes Asistenciales señaló que la Coordinación Nacional solicitó al Hospital Clínico Mutual de Seguridad regularizar su situación.</p>
+                </div>
+                <div class="back">
+                    <h4>Página 5</h4>
+                    <p>Este no fue el único centro de salud señalado por la entidad fiscalizadora, en el Hospital San Juan de Dios se detectaron alarmantes irregularidades en el manejo de los equipos de transporte; no había una bodega para el almacenamiento de los contenedores y no contaban con una UAT (Unidad de Almacenamiento Transitorio).</p>
+                    <p>Por otra parte, las cajas de transporte no se utilizaban únicamente para órganos y había basura en su interior. Tampoco había termómetros para controlar la cadena de frío.</p>
+                </div>
+            </div>
+            <div class="paper" id="p2" style="z-index: 3;" onclick="flipPaper(2)">
+                <div class="front">
+                    <h4>Página 2</h4>
+                    <p>En 2023, 358 de 1.847 egresos hospitalarios públicos con criterio neurológico carecían de registro en el Sistema Integrado de Donación y Trasplante (SIDOT), un 19,4%. La cifra mide omisiones de registro y no permite determinar cuántos órganos viables se perdieron.</p>
+                    <p>En cuanto al sector privado, este presenta un incumplimiento porcentualmente mucho mayor. En el mismo año, 111 de 230 egresos (48,3%) carecían de registro. <a href="https://www.contraloria.cl/pdfbuscador/auditoria/9bc387f3bc86ceadf28e16f4847bbe06/html" target="_blank" rel="noopener">Informe Final n.º 297 de 2024, apartado 3.7</a>.</p>
+                </div>
+                <div class="back">
+                    <h4>Página 3</h4>
+                    <p>En el mismo informe, se revela que Contraloría cotejó las listas renales y de córneas de tres hospitales (San Juan de Dios, Carlos Van Buren y Hernán Henríquez Aravena). Se detectaron 9 pacientes ya trasplantados que seguían figurando “en espera” en la lista nacional del ISP y 19 casos similares en listas locales.</p>
+                    <p>Tras esta denuncia, la directora del ISP, la doctora Catterina Ferreccio, aclaró que de 9 de los casos nacionales que fueron objetados, es decir, casos de pacientes en los que se encontró una situación irregular, 7 casos fueron regularizados.</p>
+                </div>
+            </div>
+            <div class="paper" id="p1" style="z-index: 4;" onclick="flipPaper(1)">
+                <div class="front page-cover">
+                    <img src="../assets/trasplantes/originales/xuHOp9l.jpeg" alt="Portada Contraloría">
+                </div>
+                <div class="back page-cover" style="background:#1a100e; border-right: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="book-controls" aria-label="Pasar páginas"><button type="button" id="prev">Anterior</button><button type="button" id="next">Siguiente</button><span id="position" aria-live="polite"></span></nav>
+
+    <script src="../assets/trasplantes/libro.js" defer></script>
+
+</body></html>

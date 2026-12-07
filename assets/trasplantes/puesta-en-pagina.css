@@ -1,0 +1,27 @@
+body { transition: background-color .65s ease-in-out; }
+.hero-section { padding-block: clamp(75px, 10vw, 148px) clamp(62px, 7vw, 108px); }
+.hero-section h1 { max-width: 980px; text-shadow: 0 3px 22px #001c18ad; }
+.slide-container > .content-wrapper > h2 { line-height: 1.13; }
+.slide-container > .content-wrapper > p { margin-bottom: clamp(18px, 2.1vw, 29px); }
+.slide-container.text-dark { background-color: #FDFFFF; }
+.slide-container.text-dark + .slide-container { background-image: linear-gradient(#008168 0 410px, transparent 820px); }
+.tdi-original-map iframe { display: block; border: 0; }
+.bg-medical-icon { filter: drop-shadow(0 0 calc(12px * var(--near,0)) #b8ffe4a0); }
+.bg-medical-icon.tdi-near { color: #ffffff60; }
+.bg-medical-icon.dark.tdi-near { color: #005b4d45; }
+.bg-medical-icon.tdi-visible.fa-heart-pulse { animation: tdi-visible-beat 1.7s ease-in-out infinite; }
+.bg-medical-icon.tdi-visible.fa-lungs { animation: tdi-visible-breath 3.8s ease-in-out infinite; }
+.bg-medical-icon.tdi-visible.fa-dna { animation: tdi-visible-dna 5s ease-in-out infinite; }
+.bg-medical-icon.fa-briefcase-medical.tdi-near { scale: 1.18; }
+@keyframes tdi-visible-beat { 0%,42%,100% { scale:1; } 12% {scale:1.22;} 24% {scale:1.13;} }
+@keyframes tdi-visible-breath { 0%,100% {scale:.95 .94;} 50% {scale:1.14 1.1;} }
+@keyframes tdi-visible-dna { 0%,100% {rotate:-6deg;} 50% {rotate:7deg;} }
+@media(max-width:650px) {
+    .hero-section { padding-block: 70px 68px; }
+    .slide-container > .content-wrapper > h2 { font-size: clamp(1.75rem,7vw,2.45rem)!important; }
+    .tdi-original-map { height: 460px!important; }
+}
+@media(prefers-reduced-motion:reduce) {
+    .bg-medical-icon.tdi-visible { animation:none!important; }
+    body { transition:none; }
+}
