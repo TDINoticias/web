@@ -501,6 +501,52 @@ html.rd-contrast #rd-top {
     }
 }
 </style>
+<style id="rd-volver-arriba-estilos">
+#rd-indice {
+    bottom:80px;
+}
+#rd-top {
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    z-index:1100;
+    width:44px;
+    height:44px;
+    display:grid;
+    place-items:center;
+    padding:0;
+    color:white;
+    background:#003366;
+    border:1px solid #fff9;
+    border-radius:50%;
+    box-shadow:0 4px 16px #0003;
+    cursor:pointer;
+}
+#rd-top[hidden] {
+    display:none!important;
+}
+#rd-top svg {
+    width:23px;
+    height:23px;
+}
+#rd-top:focus-visible {
+    outline:3px solid #ffd465;
+    outline-offset:3px;
+}
+html.rd-contrast #rd-top {
+    background:#111;
+    border-color:white;
+}
+@media(max-width:600px) {
+    #rd-indice {
+        bottom:74px;
+    }
+    #rd-top {
+        right:15px;
+        bottom:18px;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -963,6 +1009,38 @@ window.addEventListener("message",function(event) {
 })();
 </script>
 
+<button id="rd-top" type="button" aria-label="Volver al inicio" title="Volver al inicio" hidden>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 20V4M5 11l7-7 7 7"/>
+</svg>
+</button>
+<script id="rd-volver-arriba-script">
+(()=>{
+ const button=document.getElementById('rd-top');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const update=()=>{
+  button.hidden=window.scrollY<450;
+ };
+ window.addEventListener('scroll',update,{passive:true});
+ update();
+ button.addEventListener('click',()=>{
+  document.getElementById('rd-indice').open=false;
+  document.getElementById('rd-a11y').open=false;
+  const heading=document.getElementById('rd-intro');
+  if(heading){
+   heading.setAttribute('tabindex','-1');
+   heading.focus({preventScroll:true});
+  }
+  if(location.hash.startsWith('#rd-')){
+   history.replaceState(null,'',location.pathname+location.search);
+  }
+  window.scrollTo({
+   top:0,
+   behavior:reduced.matches?'instant':'smooth'
+  });
+ });
+})();
+</script>
 <button id="rd-top" type="button" aria-label="Volver al inicio" title="Volver al inicio" hidden>
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 20V4M5 11l7-7 7 7"/>
