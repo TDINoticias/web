@@ -424,6 +424,37 @@ footer p {
   }
 }
 </style>
+<style id="rd-controles-estilos">
+#rd-indice,#rd-a11y{position:fixed;bottom:24px;z-index:1100;color:white;font-family:inherit}
+#rd-indice{right:24px}#rd-a11y{left:24px}
+#rd-indice summary,#rd-a11y summary{display:grid;place-items:center;list-style:none;width:44px;height:44px;border-radius:50%;background:#003366;color:white;border:1px solid #fff9;box-shadow:0 4px 16px #0003;cursor:pointer}
+#rd-indice summary::-webkit-details-marker,#rd-a11y summary::-webkit-details-marker{display:none}
+#rd-indice summary svg,#rd-a11y summary svg{width:23px;height:23px}
+#rd-indice .rd-panel,#rd-a11y .rd-panel{position:absolute;bottom:56px;width:min(310px,calc(100vw - 32px));max-height:min(50vh,450px);overflow:auto;padding:16px;background:#003366;color:#fff;border-radius:14px;box-shadow:0 8px 28px #0004;line-height:1.5}
+#rd-indice .rd-panel{right:0}#rd-a11y .rd-panel{left:0}
+#rd-indice:not([open]) .rd-panel,#rd-a11y:not([open]) .rd-panel{display:none}
+.rd-panel strong{display:block;margin-bottom:12px;font-size:15px}
+#rd-indice ol{list-style:none;padding:0;margin:0}#rd-indice li{border-top:1px solid #ffffff30}
+#rd-indice a{display:block;color:#fff;text-decoration:none;font-size:13px;padding:10px 0;line-height:1.4}#rd-indice a:hover{text-decoration:underline}
+#rd-a11y .rd-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+#rd-a11y button{font:inherit;font-size:14px;color:white;background:#174c80;border:1px solid #fff9;border-radius:8px;padding:10px;cursor:pointer;min-height:44px}
+#rd-a11y button:disabled{opacity:.55;cursor:default}#rd-a11y button[aria-pressed=true]{background:white;color:#003366}
+#rd-a11y-status{font-size:12px;display:block;margin-top:8px}
+#rd-a11y button:focus-visible,#rd-a11y summary:focus-visible,#rd-indice a:focus-visible,#rd-indice summary:focus-visible{outline:3px solid #ffd465;outline-offset:3px}
+.article [id^="rd-"]{scroll-margin-top:var(--rd-offset,170px)}
+html.rd-text-large .article p{font-size:calc(clamp(17px,2vw,18px) * var(--rd-scale,1))!important}
+html.rd-text-large .article blockquote p{font-size:calc(clamp(18px,2.2vw,21px) * var(--rd-scale,1))!important}
+html.rd-text-large .article h1{font-size:calc(clamp(32px,6vw,62px) * var(--rd-scale,1))}
+html.rd-text-large .article h2{font-size:calc(clamp(25px,4vw,38px) * var(--rd-scale,1))}
+html.rd-text-large .article h3,html.rd-text-large .article figcaption,html.rd-text-large .article cite{font-size:calc(1rem * var(--rd-scale,1))}
+html.rd-contrast body,html.rd-contrast .article,html.rd-contrast .article .pointer{background:#111!important;color:#fff!important;border-color:#ddd!important}
+html.rd-contrast .article :is(h1,h2,h3,p,cite,figcaption,.category,.byline,.deck){color:#fff!important}
+html.rd-contrast .article a{color:#ffe16a!important;text-decoration:underline!important}
+html.rd-contrast #rd-indice summary,html.rd-contrast #rd-a11y summary,html.rd-contrast .rd-panel{background:#111!important;color:white!important;border:1px solid white}
+.rd-speaking{outline:2px solid #e0a128!important;outline-offset:4px;border-radius:3px}
+@media(max-width:600px){#rd-indice{right:15px;bottom:18px}#rd-a11y{left:15px;bottom:18px}}
+</style>
+
 </head>
 
 <body>
@@ -452,7 +483,7 @@ footer p {
 
   <div class="category">Reportaje multimedia</div>
 
-  <h1>Radiografía de la desigualdad: Recoleta y Providencia, dos comunas vecinas, dos realidades</h1>
+  <h1 id="rd-intro">Radiografía de la desigualdad: Recoleta y Providencia, dos comunas vecinas, dos realidades</h1>
 
   <p class="deck">Solo unos pocos kilómetros separan a ambas comunas, pero en 2025 Providencia aprobó un presupuesto de $208.877 millones frente a los $55.376 millones de Recoleta.</p>
 
@@ -476,7 +507,7 @@ footer p {
 
   <p>Solo unos pocos kilómetros separan a Recoleta y Providencia. Sin embargo, pese a que en el mapa se encuentren prácticamente al lado, la brecha de desigualdad es abismal. Solo en el año 2025, Providencia aprobó un presupuesto municipal de $208.877 millones, mientras que por la otra vereda Recoleta presentó tan solo $55.376 millones de pesos. Una diferencia que se ve reflejada en la calidad de vida que cada municipio puede ofrecer a sus habitantes y nos permite dimensionar las distintas realidades que enfrentan las comunas del Gran Santiago. En este reportaje, abordaremos qué hay detrás de esta profunda brecha y a qué se debe que dos territorios vecinos ofrezcan una realidad tan diferente.</p>
 
-  <p>Antes de entender el porqué existe esta enorme brecha de desigualdad, debemos comprender la historia de ambos territorios. Providencia nace a fines del siglo XIX, en plena periferia rural de lo que era el Santiago de aquella época. La comuna se fundó de forma oficial el 25 de febrero de 1897, cuando se separa oficialmente de Ñuñoa. Hasta ese momento solo tenía alrededor de 5000 habitantes y escaseaba de recursos básicos como luz y agua potable. Pero la comuna fue emergiendo poco a poco; ya a inicios del siglo XX se fueron creando calles, viviendas y barrios más atractivos, todo esto marcado por la idea de construir una ciudad jardín que mezclara el comercio y una belleza natural.</p>
+  <p id="rd-historia">Antes de entender el porqué existe esta enorme brecha de desigualdad, debemos comprender la historia de ambos territorios. Providencia nace a fines del siglo XIX, en plena periferia rural de lo que era el Santiago de aquella época. La comuna se fundó de forma oficial el 25 de febrero de 1897, cuando se separa oficialmente de Ñuñoa. Hasta ese momento solo tenía alrededor de 5000 habitantes y escaseaba de recursos básicos como luz y agua potable. Pero la comuna fue emergiendo poco a poco; ya a inicios del siglo XX se fueron creando calles, viviendas y barrios más atractivos, todo esto marcado por la idea de construir una ciudad jardín que mezclara el comercio y una belleza natural.</p>
 
   <p>Pero para Recoleta la historia fue completamente distinta. La comuna era más antigua que Providencia. Esta estaba ubicada al norte del río Mapocho y se denominaba La Chimba; esto se debe a que en plena época colonial fue un territorio de asentamiento de pueblos indígenas y población mestiza y se caracterizaba por ser uno de los lugares más precarios de todo Santiago. Durante el siglo XIX, dicho sector experimentó un aumento exponencial de población de menores ingresos. Según el PLADECO (Plan de Desarrollo Comunal) de Recoleta, entre 1830 y 1870 llegaron numerosos habitantes de bajos recursos, provocando que desde sus inicios fuera adquiriendo características de segregación social. Con el paso de las décadas, se transformó en una comuna popular, puesto que habitaban familias con menores ingresos, quienes se dedicaban principalmente a oficios como artesanía, conventillos y actividades comerciales.</p>
 
@@ -494,7 +525,7 @@ footer p {
     </iframe>
   </figure>
 
-  <p>Más de un siglo después, esas trayectorias distintas siguen teniendo expresión en la forma en que ambas comunas generan y administran sus recursos. Hoy Providencia se consolida como una comuna que entrega una alta calidad de vida para sus vecinos. Solo en el año 2025, Providencia registró $202.885 millones de pesos, siendo 4,5 veces lo que recaudó la comuna hermana, que fue de tan solo $45.224 millones. Pero la diferencia no se basa exclusivamente en cuánto dinero total maneja cada municipio, sino además en su capacidad de producir ingresos, donde se observa una brecha de desigualdad importante.</p>
+  <p id="rd-ingresos">Más de un siglo después, esas trayectorias distintas siguen teniendo expresión en la forma en que ambas comunas generan y administran sus recursos. Hoy Providencia se consolida como una comuna que entrega una alta calidad de vida para sus vecinos. Solo en el año 2025, Providencia registró $202.885 millones de pesos, siendo 4,5 veces lo que recaudó la comuna hermana, que fue de tan solo $45.224 millones. Pero la diferencia no se basa exclusivamente en cuánto dinero total maneja cada municipio, sino además en su capacidad de producir ingresos, donde se observa una brecha de desigualdad importante.</p>
 
   <a class="pointer" href="#g-ingresos">Mira más abajo el gráfico interactivo: al presionar «Ve la comparativa» se abre la <strong>Radiografía financiera estructural</strong> ↓</a>
 
@@ -528,7 +559,7 @@ footer p {
     <cite>Sebastián La Rivera</cite>
   </blockquote>
 
-  <p>Ahora bien, para reducir la brecha de desigualdad existe el denominado Fondo Común Municipal (FCM), un mecanismo donde comunas de altos recursos invierten parte de sus ingresos en apoyo a municipios de bajos recursos, como es en este caso Recoleta. Principalmente, se destina dinero recaudado de contribuciones, permisos de circulación y patentes comerciales.</p>
+  <p id="rd-fcm">Ahora bien, para reducir la brecha de desigualdad existe el denominado Fondo Común Municipal (FCM), un mecanismo donde comunas de altos recursos invierten parte de sus ingresos en apoyo a municipios de bajos recursos, como es en este caso Recoleta. Principalmente, se destina dinero recaudado de contribuciones, permisos de circulación y patentes comerciales.</p>
 
   <p>La importancia de este mecanismo radica en que, para la gran mayoría de municipalidades de menores ingresos, el FCM es una parte fundamental de los recursos disponibles para el financiamiento de servicios básicos y el funcionamiento de la comuna. Este sistema tiene como principal objetivo la compensación hacia los territorios con una capacidad más compleja de generar ingresos propios, donde principalmente se consideran factores como la pobreza, el aporte de contribuciones y la capacidad de recaudación de cada comuna. La idea nace con la finalidad de igualar la cancha y que los territorios que más recaudan puedan aportar a los que menos ganan, para así volver un Chile más justo y equitativo.</p>
 
@@ -536,7 +567,7 @@ footer p {
 
   <p>En el año 2022, la municipalidad de Providencia aportó $50.515 millones de pesos, con una ejecución real a noviembre que ya alcanzaba los $50.014 millones. Este aporte se sustentó principalmente en las transferencias por patentes municipales ($36.782 millones vigentes), permisos de circulación ($12.424 millones) y multas ($1.308 millones). Sin embargo, el presupuesto total que administró la Municipalidad de Recoleta durante todo el año 2022 cerró en $43.314 millones de pesos ($43.314.152 al cierre de diciembre). Esto significa que el dinero que Providencia contribuyó al FCM superó en más de $7.200 millones de pesos a todo el presupuesto comunal anual de Recoleta.</p>
 
-  <h2>Cuando la desigualdad llega a los servicios básicos</h2>
+  <h2 id="rd-servicios">Cuando la desigualdad llega a los servicios básicos</h2>
 
   <p>Esta brecha no solo se observa en cuántos recursos reciben estas comunas; va más allá, se puede visualizar en cómo administran los servicios básicos para ofrecer una mejor calidad de vida.</p>
 
@@ -556,7 +587,7 @@ footer p {
 
   <p>La falta de recursos que posee Recoleta frente a Providencia se puede evidenciar en la capacidad de inversión que ofrece a sus ciudadanos en servicios básicos; según datos procesados vía ley de transparencia, la comuna del sector norte invirtió $7.627 millones en servicios de aseo (recolección de basura), frente a $9.240 millones que registró Providencia. La clave de estas cifras tiene que ver con la cantidad de población que existe en cada territorio.</p>
 
-  <p>Según el censo del 2024, en Recoleta habitan alrededor de 154.615 personas, mientras que en Providencia son tan solo 143.974 habitantes. En el caso de los recursos que destina cada comuna al área de aseo, se puede visualizar una brecha realmente enorme. Providencia destina $64.182 por habitante, mientras que por la vereda opuesta se destinan $49.328 por habitante, un equivalente al 30% menos que su territorio hermano.</p>
+  <p>Según el censo del 2024, en Recoleta habitan alrededor de 154.615 personas, mientras que en Providencia son tan solo 143.974 habitantes. En el caso de los recursos que destina cada comuna al área de aseo, se puede visualizar una brecha realmente enorme. Providencia destina $64.182 por habitante, mientras que por la vereda opuesta se destinan $49.328 por habitante, un equivalente al 23,1% menos que su territorio hermano.</p>
 
   <blockquote>
     <p>“Se ve visualmente el hecho de que desde un lado de la calle haya más desigualdad, más suciedad, por decirlo de alguna forma, que del otro, que está más cuidado por un tema de recursos”.</p>
@@ -608,7 +639,7 @@ footer p {
     <figcaption>Selecciona un territorio en el mapa para ver cómo se reparte su presupuesto entre gastos operativos e inversión directa.</figcaption>
   </figure>
 
-  <h2>Salud y educación: dos pilares de la calidad de vida</h2>
+  <h2 id="rd-salud">Salud y educación: dos pilares de la calidad de vida</h2>
 
   <p>Para que un ciudadano pueda acceder a una calidad de vida plena no basta con que las municipalidades inviertan en obras públicas; deben invertir en dos pilares clave para el bienestar de su población: educación y salud. El acceso a estos servicios es fundamental, pero en nuestro país existe una brecha importante, y se puede observar en comunas como Providencia y Recoleta.</p>
 
@@ -618,7 +649,7 @@ footer p {
 
   <p>A este financiamiento se suman programas de reforzamiento del MINSAL, destinados a financiar prestaciones y necesidades sanitarias de urgencia. Finalmente, cada municipalidad entrega parte de sus recursos al área de salud, con el objetivo de complementar el financiamiento del Estado y contribuir a una mejor atención primaria para sus vecinos.</p>
 
-  <p>Si bien ambas comunas reciben financiamiento estatal, la diferencia está en la capacidad económica que tiene cada municipio para complementar estos recursos. Según datos obtenidos vía ley de transparencia, durante 2025 Providencia aportó $2.140 millones de pesos, mientras que Recoleta tan solo $1.000 millones. De esta forma, la comuna del sector oriente inyectó un 2,1% más de recursos que la del sector norte de la capital.</p>
+  <p>Si bien ambas comunas reciben financiamiento estatal, la diferencia está en la capacidad económica que tiene cada municipio para complementar estos recursos. Según datos obtenidos vía ley de transparencia, durante 2025 Providencia aportó $2.140 millones de pesos, mientras que Recoleta tan solo $1.000 millones. De esta forma, la comuna del sector oriente inyectó un 114% más de recursos que la del sector norte de la capital.</p>
 
   <blockquote>
     <p>“Cuando uno compara la realidad de la salud en Recoleta con comunas como Providencia, la diferencia sorprende. Son territorios que están muy cerca, pero que tienen capacidades presupuestarias muy distintas para responder a las necesidades de sus habitantes”.</p>
@@ -644,7 +675,7 @@ footer p {
 
   <p>Esta desigualdad en recursos también abarca la educación. Al igual que en salud, Recoleta aporta más en total a la educación, con $33.802 millones frente a $31.571 millones de su territorio vecino, pero la clave está en la cantidad de habitantes de cada comuna y en el aporte municipal directo. Al observar cuánto aporta cada municipio realmente a esta materia, la situación cambia: Providencia destinó alrededor de $7.015 millones de pesos frente a tan solo $5.018 millones de Recoleta.</p>
 
-  <p>Esta brecha se mantiene al considerar la población registrada en el Censo 2024, que arroja aproximadamente $49 mil por habitante en Providencia y $38 mil en Recoleta. Pese a esto, el gasto educacional total por habitante tiene una variación mínima entre ambos territorios, cercano a los $219 mil anuales. Esto se explica porque existen diferentes mecanismos de financiamiento y distintos modelos de administración. Además, durante 2025 Recoleta realizó oficialmente el traspaso de su educación pública al Servicio Local de Educación Pública, mientras que Providencia aún mantiene su administración por la corporación municipal.</p>
+  <p>Esta brecha se mantiene al considerar la población registrada en el Censo 2024, que arroja aproximadamente $49 mil por habitante en Providencia y $32.455 en Recoleta. Pese a esto, el gasto educacional total por habitante tiene una variación mínima entre ambos territorios, cercano a los $219 mil anuales. Esto se explica porque existen diferentes mecanismos de financiamiento y distintos modelos de administración. Además, según el <a href="https://storage.googleapis.com/media-recoletacl/wp-content/uploads/2025/12/PADEM-2026.pdf#page=5" target="_blank" rel="noopener noreferrer">PADEM 2026 de Recoleta</a>, el traspaso de su educación pública al Servicio Local de Educación Pública Mapocho está previsto para el 1 de enero de 2028, mientras que Providencia aún mantiene su administración por la corporación municipal.</p>
 
   <blockquote>
     <p>“Para nosotros la educación es muy importante y se han destinado muchos recursos a mantenerla. Recoleta tiene que priorizar áreas como educación, salud, vivienda y servicios básicos porque son necesidades fundamentales para nuestros vecinos”.</p>
@@ -671,7 +702,7 @@ footer p {
 
   <p>Como podemos observar, las diferencias entre Providencia y Recoleta no se limitan solo al presupuesto, sino también a la capacidad que tiene cada comuna para responder en salud, educación y servicios públicos. Si bien existen múltiples factores, los recursos siguen marcando una brecha importante en la calidad de vida de sus vecinos.</p>
 
-  <h2>Vivir a pocos kilómetros, vivir realidades distintas</h2>
+  <h2 id="rd-historias">Vivir a pocos kilómetros, vivir realidades distintas</h2>
 
   <p>Más allá de la cifra, hay personas que viven estas realidades cada día, como José y María. José, un ciudadano de nacionalidad venezolana, pasó de vivir en el barrio Patronato a un pequeño departamento en la comuna de Providencia. María, en cambio, vive en el límite entre Recoleta y Huechuraba. Ambos viven realidades totalmente distintas.</p>
 
@@ -720,7 +751,7 @@ footer p {
 
   <p>Aunque José y María no se conozcan, tienen más cosas en común de lo que creen: son el claro reflejo de cómo la desigualdad territorial se manifiesta en la vida cotidiana. Mientras José se trasladó a Providencia para encontrar un entorno más tranquilo, María observa las diferencias sin abandonar el sector que la vio crecer y formar una familia. Ambas historias están tan cerca, pero a la vez tan lejos.</p>
 
-  <h2>Un modelo que vuelve a estar en discusión</h2>
+  <h2 id="rd-reforma">Un modelo que vuelve a estar en discusión</h2>
 
   <p>Después de observar las diferencias entre las comunas protagonistas, aparece una pregunta: ¿puede una reforma nacional cambiar la forma en que se distribuyen los recursos entre las comunas? La denominada «megarreforma», correspondiente al Proyecto de Ley para la Reconstrucción Nacional y el Desarrollo Económico y Social, incluye modificaciones tributarias que pueden tener efectos directos en las arcas municipales. Una de las principales es la exención del pago de contribuciones para la primera vivienda de las personas mayores de 65 años, medida que generará una menor recaudación para los municipios y para el Fondo Común Municipal. Durante su tramitación se estimó que esta pérdida alcanzaría aproximadamente $110 mil millones para el FCM y otros $80 mil millones para los municipios de manera directa.</p>
 
@@ -734,7 +765,7 @@ footer p {
 
   <p>A pesar de estas medidas, la megarreforma no cambia completamente la estructura que genera las diferencias entre comunas. El Fondo Común Municipal continúa siendo el principal mecanismo de redistribución entre territorios, pero las municipalidades siguen teniendo capacidades muy distintas para producir ingresos propios. Por eso, en el caso de Recoleta y Providencia, la reforma puede significar una ayuda al asegurar recursos y mejorar la capacidad de cobranza, pero no soluciona por sí sola la desigualdad entre ambas. El problema de fondo continúa siendo el mismo que muestran las cifras anteriores: mientras una comuna posee mayores recursos para invertir en obras, servicios y calidad de vida, la otra debe destinar una parte importante de su presupuesto a cubrir necesidades básicas. La discusión vuelve a quedar abierta: ¿basta con compensar las diferencias o se necesita modificar de manera permanente la forma en que se financian las comunas de Chile?</p>
 
-  <h2>¿Se puede cerrar la brecha?</h2>
+  <h2 id="rd-cierre">¿Se puede cerrar la brecha?</h2>
 
   <p>Al final, las cifras terminan teniendo rostro. José no necesitó conocer el presupuesto de Providencia para notar la diferencia. La descubrió cuando dejó atrás Patronato y comenzó a caminar por calles más limpias, tranquilas y cuidadas. María tampoco necesitó revisar un informe municipal para darse cuenta de lo que ocurría a pocos metros de su casa: lo veía cada vez que comparaba las plazas de Recoleta con las de Huechuraba. Lo que para ambos parecía una diferencia cotidiana —una calle limpia, una plaza mantenida, una mayor sensación de seguridad— respondía, detrás de escena, a algo mucho más grande: la capacidad que tiene cada municipio para financiar y sostener esos servicios.</p>
 
@@ -843,6 +874,47 @@ window.addEventListener("message",function(event) {
   }
 
 });
+</script>
+
+<details id="rd-indice">
+<summary aria-label="Índice de capítulos" title="Índice de capítulos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg></summary>
+<div class="rd-panel"><strong>En este reportaje</strong><ol>
+<li><a href="#rd-intro">01. Introducción</a></li>
+<li><a href="#rd-historia">02. Historia de ambas comunas</a></li>
+<li><a href="#rd-ingresos">03. Ingresos municipales</a></li>
+<li><a href="#rd-fcm">04. Fondo Común Municipal</a></li>
+<li><a href="#rd-servicios">05. Servicios básicos</a></li>
+<li><a href="#rd-salud">06. Salud y educación</a></li>
+<li><a href="#rd-historias">07. Historias de José y María</a></li>
+<li><a href="#rd-reforma">08. Un modelo en discusión</a></li>
+<li><a href="#rd-cierre">09. ¿Se puede cerrar la brecha?</a></li>
+</ol></div></details>
+<details id="rd-a11y">
+<summary aria-label="Opciones de accesibilidad" title="Accesibilidad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M3 8l9 2 9-2M12 10v5m0 0-5 7m5-7 5 7"/></svg></summary>
+<div class="rd-panel"><strong>Accesibilidad</strong><div class="rd-actions"><button type="button" id="rd-minus" aria-label="Reducir tamaño del texto">A−</button><button type="button" id="rd-plus" aria-label="Aumentar tamaño del texto">A+</button><button type="button" id="rd-contrast" aria-pressed="false">Alto contraste</button></div><div class="rd-actions"><button type="button" id="rd-read">Leer en voz alta</button><button type="button" id="rd-stop" disabled>Detener lectura</button><button type="button" id="rd-reset">Restablecer</button></div><span id="rd-a11y-status" role="status" aria-live="polite">Tamaño de texto: 100%.</span></div></details>
+<script id="rd-controles-script">
+(()=>{
+ const $=id=>document.getElementById(id), root=document.documentElement, menu=$('rd-indice'), a11y=$('rd-a11y'), header=document.querySelector('body > header');
+ const status=$('rd-a11y-status'), minus=$('rd-minus'), plus=$('rd-plus'), contrast=$('rd-contrast'), read=$('rd-read'), stop=$('rd-stop');
+ const available='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+ let scale=1, sequence=0, active=null, utterance=null;
+ function offset(){root.style.setProperty('--rd-offset',((header?Math.ceil(header.getBoundingClientRect().height):0)+18)+'px')}
+ offset();window.addEventListener('resize',offset,{passive:true});if(header&&'ResizeObserver'in window)new ResizeObserver(offset).observe(header);
+ for(const panel of [menu,a11y])panel.addEventListener('toggle',()=>{if(panel.open)(panel===menu?a11y:menu).open=false});
+ menu.addEventListener('click',e=>{const a=e.target.closest('a[href^="#rd-"]');if(!a)return;const target=$(a.hash.slice(1));if(!target)return;e.preventDefault();menu.open=false;offset();if(location.hash!==a.hash)history.pushState(null,'',a.hash);target.setAttribute('tabindex','-1');target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})});
+ document.addEventListener('click',e=>{for(const panel of [menu,a11y])if(!panel.contains(e.target))panel.open=false});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const panel of [menu,a11y])if(panel.open){panel.open=false;panel.querySelector('summary').focus()}});
+ function size(){root.classList.toggle('rd-text-large',scale!==1);root.style.setProperty('--rd-scale',scale);minus.disabled=scale<=1;plus.disabled=scale>=1.5;status.textContent='Tamaño de texto: '+Math.round(scale*100)+'%.'}
+ minus.onclick=()=>{scale=Math.max(1,Math.round((scale-.125)*1000)/1000);size()};plus.onclick=()=>{scale=Math.min(1.5,scale+.125);size()};
+ contrast.onclick=()=>{const on=root.classList.toggle('rd-contrast');contrast.setAttribute('aria-pressed',String(on));status.textContent=on?'Alto contraste activado.':'Alto contraste desactivado.'};
+ function clear(){if(active)active.classList.remove('rd-speaking');active=null;utterance=null}
+ function finish(message){sequence++;if(available)window.speechSynthesis.cancel();clear();read.disabled=!available;stop.disabled=true;status.textContent=message}
+ read.onclick=()=>{if(!available)return;finish('Preparando lectura.');const id=sequence;const blocks=[...document.querySelectorAll('.article h1,.article h2,.article h3,.article p,.article figcaption')].filter(x=>x.innerText.trim());let index=0;read.disabled=true;stop.disabled=false;status.textContent='Lectura en voz alta iniciada.';
+ function next(){if(id!==sequence)return;clear();if(index>=blocks.length){finish('Lectura finalizada.');return}active=blocks[index++];active.classList.add('rd-speaking');utterance=new SpeechSynthesisUtterance(active.innerText.trim());utterance.lang='es-CL';utterance.onend=next;utterance.onerror=()=>{if(id===sequence)finish('No se pudo continuar la lectura. Comprueba las voces del navegador.')};window.speechSynthesis.speak(utterance)}next()};
+ stop.onclick=()=>finish('Lectura detenida.');$('rd-reset').onclick=()=>{finish('Preferencias restablecidas.');scale=1;root.classList.remove('rd-contrast');contrast.setAttribute('aria-pressed','false');size()};
+ size();if(!available){read.disabled=true;status.textContent='Lectura en voz alta no disponible en este navegador.'}
+ window.addEventListener('pagehide',()=>{if(available)window.speechSynthesis.cancel()});
+})();
 </script>
 
 </body>
